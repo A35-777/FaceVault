@@ -1,0 +1,26 @@
+{
+  "name": "FaceVault — Private Photo Finder",
+  "short_name": "FaceVault",
+  "description": "Scan your face once and find every photo you're in across this PC, OneDrive, iCloud Drive, Google Drive, Dropbox and any cloud. Private, on-device face matching with restorable cleanup.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F7F5F1",
+  "theme_color": "#17151F",
+  "categories": ["photo", "productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan my face", "short_name": "Scan", "url": "/#/scan", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "My Photos", "short_name": "My Photos", "url": "/#/my-photos", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Clean Up", "short_name": "Clean Up", "url": "/#/cleanup", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

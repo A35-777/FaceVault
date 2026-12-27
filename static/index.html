@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FaceVault — find every photo you're in</title>
+  <meta name="description" content="FaceVault recognizes multiple people and finds every photo they're in across this PC and synced OneDrive, iCloud Drive, Google Drive or Dropbox folders. Private, on-device face matching with review learning and restorable cleanup.">
+  <meta name="theme-color" content="#17151F">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FaceVault">
+  <!-- Local, self-contained data for the auth gate so it can render before JS boots -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="preload" href="/static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#page">Skip to content</a>
+
+  <div id="app" aria-live="off">
+    <div class="boot-splash">
+      <img src="/static/icons/icon-512.png" alt="" width="84" height="84">
+      <div class="boot-word">FaceVault</div>
+      <div class="boot-sub"><span class="spinner spinner-sm"></span><span>Opening your private vault…</span></div>
+    </div>
+  </div>
+
+  <div id="lightbox-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Access-key gate (only shown when the server requires an access key) -->
+  <div id="auth-gate" class="auth-gate" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="auth-art" aria-hidden="true">
+        <span class="auth-orbit o1"></span><span class="auth-orbit o2"></span>
+        <img src="/static/icons/icon-512.png" alt="" width="88" height="88">
+      </div>
+      <span class="eyebrow light">FaceVault · Private vault</span>
+      <h1 id="gate-title">This vault is locked</h1>
+      <p class="auth-sub">Enter the access key shown in the FaceVault console or on the machine running the server.</p>
+      <form id="gate-form" novalidate>
+        <label class="auth-field">
+          <span class="auth-field-icon"><i data-lucide="key-round"></i></span>
+          <input id="gate-key" type="password" placeholder="Access key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Access key">
+        </label>
+        <p id="gate-error" class="auth-error" role="alert" hidden></p>
+        <button id="gate-submit" type="submit" class="btn btn-light btn-lg auth-submit">
+          <i data-lucide="lock-keyhole"></i><span>Unlock my vault</span>
+        </button>
+      </form>
+      <div class="auth-foot"><i data-lucide="shield-check"></i><span>Your photos and face signature never leave your device.</span></div>
+    </div>
+    <div class="auth-deco d1"></div><div class="auth-deco d2"></div><div class="auth-deco d3"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">FaceVault needs JavaScript to run. Please enable JavaScript in your browser and reload this page.</div>
+  </noscript>
+
+  <script src="/static/vendor/lucide.min.js"></script>
+  <script>
+    // Paint the gate icons immediately if the gate becomes visible before the app module loads.
+    (function () {
+      try { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
